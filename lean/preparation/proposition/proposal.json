@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, $\\varphi(n)$ is Euler’s totient function, the number of integers from $1$ through $n$ that are coprime to $n$.",
+      "id": "totient-coefficients",
+      "lean_fragment": "(Nat.totient n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the real number\n\n$$\\sum_{n=1}^{\\infty}\\frac{\\varphi(n)}{2^n}$$",
+      "id": "base-two-series",
+      "lean_fragment": "fun n : ℕ => (Nat.totient n : ℝ) / (2 : ℝ) ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series converges since $0\\le \\varphi(n)\\le n$ and $\\sum_{n=1}^{\\infty}n/2^n$ converges.",
+      "id": "convergence",
+      "lean_fragment": "tsum (fun n : ℕ => (Nat.totient n : ℝ) / (2 : ℝ) ^ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "实数\n\n$$\\sum_{n=1}^{\\infty}\\frac{\\varphi(n)}{2^n}$$\n\n是无理数吗？",
+      "id": "irrationality",
+      "lean_fragment": "Irrational (tsum (fun n : ℕ => (Nat.totient n : ℝ) / (2 : ℝ) ^ n))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-188b7b92fa10b9ed5eb50d502211526a63a2b371",
+  "reading": {
+    "en": {
+      "contribution": "The formalization specifies the full convergent sum as a single real number. A proof of its irrationality or a proof of its rationality would settle the question.",
+      "credit": "Paul Erdős raised the question for integer bases in 1948. Erdős and Ronald L. Graham discussed the base-two case in 1980, and Erdős returned to it in 1988. The Formal Conjectures project supplied the Lean statement.",
+      "motivation": "Euler’s totient counts the residue classes coprime to an integer. The question asks whether evaluating the power series with these counts as coefficients at one half gives an irrational number.",
+      "statement": "Is the real number\n\n$$\\sum_{n=1}^{\\infty}\\frac{\\varphi(n)}{2^n}$$\n\nirrational?",
+      "title": "Irrationality of the Euler totient series at one half"
+    },
+    "zh": {
+      "contribution": "形式化将完整收敛级数的和确定为一个实数。证明它是无理数或证明它是有理数都能回答原问题。",
+      "credit": "保罗·埃尔德什于一九四八年提出整数底数下的问题。他与罗纳德·格雷厄姆于一九八〇年讨论了底数为二的情形。埃尔德什于一九八八年再次写到此题。Formal Conjectures 项目给出了 Lean 陈述。",
+      "motivation": "欧拉函数计数与给定整数互素的剩余类。把这些计数依次作为幂级数的系数，在二分之一处求值，所得实数是无理数吗？",
+      "statement": "实数\n\n$$\\sum_{n=1}^{\\infty}\\frac{\\varphi(n)}{2^n}$$\n\n是无理数吗？",
+      "title": "欧拉函数级数在二分之一处的无理性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-201440-F1AA-EulerTotientSeriesAtOneHalfIsIrrational",
+  "review_scope": {
+    "boundary_cases": "At zero the Lean term is zero divided by one. At one the totient equals one, so the term is one half. Every denominator is strictly positive.",
+    "correspondence": {
+      "conclusion": "The target asserts irrationality of the real sum. A proof or a proof of its negation answers the original yes-or-no question.",
+      "correspondence": "The printed sum starts at one. The Lean sum over natural numbers includes a zero term at index zero because the totient of zero is zero. Both sums have first nonzero term one half at index one.",
+      "definitions": "The coefficient is the Euler totient of the index. For positive n, the intervals from zero through n minus one and from one through n count the same coprime residue classes. Lean coerces the count to a real number before dividing.",
+      "hypotheses": "The base is fixed at two. No input or side hypothesis is required. The nonnegative term bound by n divided by two to the power n proves convergence.",
+      "reviewer": "site-review-dr9oN8AUQXtLEvMRp1ba7PACm38K2OpsKFJfGQ374rk",
+      "scope": "This is the full, unreduced base-two coefficient series. The integer-base question supplies historical context. Results for reciprocal powers with a totient exponent or for bounded totient residues concern different sums. Cook’s bounded denominator exclusion concerns this sum and leaves arbitrary denominators open.",
+      "source_statement": "Erdős (1948), page 66, lists the Euler totient coefficient series first among the analogous problems for integer bases. Erdős (1957), page 212, recalls the same question. Erdős and Graham (1980), page 61, and Erdős (1988), page 102, give the coefficient series at base two. Bloom’s Problem 249 asks whether that sum is irrational."
+    },
+    "dependencies": "The target imports Mathlib for Nat.totient, real powers and division, tsum, and Irrational. The fixed reference is Erdos249.erdos_249 in FormalConjectures/ErdosProblems/249.lean at commit 9bc65daced6ad17f08f3fada894af359ce75c38b. The reference supplies the statement.",
+    "domains": "The indices and totient values are natural numbers. The terms, their sum and the irrationality predicate are over the reals.",
+    "nonvacuity": "The comparison series has sum two. Thus the target series converges to a real number at least one half, and Lean’s total sum takes its convergent value.",
+    "preparer": "site-publication-188b7b92fa10b9ed5eb50d502211526a63a2b371",
+    "reviewer": "site-review-dr9oN8AUQXtLEvMRp1ba7PACm38K2OpsKFJfGQ374rk",
+    "source_sha256": "ad9cb9b10cb16d12cdbd47b66cd4b33ff61c06a794b7acb4cebec4fcc81e9c6e",
+    "target_digest": "f1404f633ffa89d0ad8ee3b3ba9059b8849e71929b407774274ea1a7f6db0f9e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Erdős (1948), p. 66, first analogous problem. Base two as stated by Erdős (1988), p. 102, and in Erdős Problems #249.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the question in the setting of integer bases. Erdős and Ronald L. Graham restated the base-two case in 1980, and Erdős restated it in 1988. The Formal Conjectures project provided a formal statement.",
+    "revision": "188b7b92fa10b9ed5eb50d502211526a63a2b371",
+    "sha256": "ad9cb9b10cb16d12cdbd47b66cd4b33ff61c06a794b7acb4cebec4fcc81e9c6e"
+  },
+  "source_digest": "ad9cb9b10cb16d12cdbd47b66cd4b33ff61c06a794b7acb4cebec4fcc81e9c6e",
+  "sources": {
+    "README.md": {
+      "sha256": "ad9cb9b10cb16d12cdbd47b66cd4b33ff61c06a794b7acb4cebec4fcc81e9c6e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nIrrational (tsum (fun n : ℕ => (Nat.totient n : ℝ) / (2 : ℝ) ^ n))\n)\n",
+    "state": "preparing",
+    "target_digest": "f1404f633ffa89d0ad8ee3b3ba9059b8849e71929b407774274ea1a7f6db0f9e"
+  },
+  "target_id": "proposition"
+}

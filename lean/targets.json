@@ -24,6 +24,30 @@
           "value": "形式化把完整级数的和固定为一个实数目标，可据此验证无理性证明或有理性证明。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero the Lean term is zero divided by one. At one the totient equals one, so the term is one half. Every denominator is strictly positive.",
+        "correspondence": {
+          "conclusion": "The target asserts irrationality of the real sum. A proof or a proof of its negation answers the original yes-or-no question.",
+          "correspondence": "The printed sum starts at one. The Lean sum over natural numbers includes a zero term at index zero because the totient of zero is zero. Both sums have first nonzero term one half at index one.",
+          "definitions": "The coefficient is the Euler totient of the index. For positive n, the intervals from zero through n minus one and from one through n count the same coprime residue classes. Lean coerces the count to a real number before dividing.",
+          "hypotheses": "The base is fixed at two. No input or side hypothesis is required. The nonnegative term bound by n divided by two to the power n proves convergence.",
+          "reviewer": "site-review-dr9oN8AUQXtLEvMRp1ba7PACm38K2OpsKFJfGQ374rk",
+          "scope": "This is the full, unreduced base-two coefficient series. The integer-base question supplies historical context. Results for reciprocal powers with a totient exponent or for bounded totient residues concern different sums. Cook’s bounded denominator exclusion concerns this sum and leaves arbitrary denominators open.",
+          "source_statement": "Erdős (1948), page 66, lists the Euler totient coefficient series first among the analogous problems for integer bases. Erdős (1957), page 212, recalls the same question. Erdős and Graham (1980), page 61, and Erdős (1988), page 102, give the coefficient series at base two. Bloom’s Problem 249 asks whether that sum is irrational."
+        },
+        "dependencies": "The target imports Mathlib for Nat.totient, real powers and division, tsum, and Irrational. The fixed reference is Erdos249.erdos_249 in FormalConjectures/ErdosProblems/249.lean at commit 9bc65daced6ad17f08f3fada894af359ce75c38b. The reference supplies the statement.",
+        "domains": "The indices and totient values are natural numbers. The terms, their sum and the irrationality predicate are over the reals.",
+        "evidence": {
+          "audit_sha256": "6774237eed45c027efafb5ffaf312dc5519bfabc12766e79c7564c5951bf4a77",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ac2990db2e8868defafe1b68b782428440bf9e3bf97f6f137fbce7d12ece92f3"
+        },
+        "nonvacuity": "The comparison series has sum two. Thus the target series converges to a real number at least one half, and Lean’s total sum takes its convergent value.",
+        "preparer": "site-publication-188b7b92fa10b9ed5eb50d502211526a63a2b371",
+        "reviewer": "site-review-dr9oN8AUQXtLEvMRp1ba7PACm38K2OpsKFJfGQ374rk",
+        "source_sha256": "ad9cb9b10cb16d12cdbd47b66cd4b33ff61c06a794b7acb4cebec4fcc81e9c6e",
+        "target_digest": "f1404f633ffa89d0ad8ee3b3ba9059b8849e71929b407774274ea1a7f6db0f9e"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "188b7b92fa10b9ed5eb50d502211526a63a2b371",
         "sha256": "ad9cb9b10cb16d12cdbd47b66cd4b33ff61c06a794b7acb4cebec4fcc81e9c6e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f1404f633ffa89d0ad8ee3b3ba9059b8849e71929b407774274ea1a7f6db0f9e"
     }
   }
