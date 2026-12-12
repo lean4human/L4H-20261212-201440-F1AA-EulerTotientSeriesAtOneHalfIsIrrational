@@ -31,8 +31,8 @@
         "locator": "Erdős (1948), p. 66, first analogous problem. Base two as stated by Erdős (1988), p. 102, and in Erdős Problems #249.",
         "path": "README.md",
         "prior_credit": "Paul Erdős posed the question in the setting of integer bases. Erdős and Ronald L. Graham restated the base-two case in 1980, and Erdős restated it in 1988. The Formal Conjectures project provided a formal statement.",
-        "revision": "1027e7965f7c885da7e98c56a5152de8bc5b9fa0",
-        "sha256": "f57d7b503972e5a4db77556c580759422383a25c4127672b2fc6a48c7670428a"
+        "revision": "188b7b92fa10b9ed5eb50d502211526a63a2b371",
+        "sha256": "ad9cb9b10cb16d12cdbd47b66cd4b33ff61c06a794b7acb4cebec4fcc81e9c6e"
       },
       "state": "preparing",
       "target_digest": "f1404f633ffa89d0ad8ee3b3ba9059b8849e71929b407774274ea1a7f6db0f9e"
