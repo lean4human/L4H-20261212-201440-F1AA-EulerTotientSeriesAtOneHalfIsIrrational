@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-201440-F1AA-EulerTotientSeriesAtOneHalfIsIrrational",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the real number\n\n$$\\sum_{n=1}^{\\infty}\\frac{\\varphi(n)}{2^n}$$\n\nirrational?",
+          "title": "Irrationality of the Euler totient series at one half",
+          "value": "The formal statement gives a single real-number target for verifying either irrationality or a rational evaluation of the full series."
+        },
+        "zh": {
+          "statement": "实数\n\n$$\\sum_{n=1}^{\\infty}\\frac{\\varphi(n)}{2^n}$$\n\n是无理数吗？",
+          "title": "欧拉函数级数在二分之一处的无理性",
+          "value": "形式化把完整级数的和固定为一个实数目标，可据此验证无理性证明或有理性证明。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős (1948), p. 66, first analogous problem. Base two as stated by Erdős (1988), p. 102, and in Erdős Problems #249.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the question in the setting of integer bases. Erdős and Ronald L. Graham restated the base-two case in 1980, and Erdős restated it in 1988. The Formal Conjectures project provided a formal statement.",
+        "revision": "1027e7965f7c885da7e98c56a5152de8bc5b9fa0",
+        "sha256": "f57d7b503972e5a4db77556c580759422383a25c4127672b2fc6a48c7670428a"
+      },
+      "state": "preparing",
+      "target_digest": "f1404f633ffa89d0ad8ee3b3ba9059b8849e71929b407774274ea1a7f6db0f9e"
+    }
+  }
 }
