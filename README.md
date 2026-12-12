@@ -1,3 +1,23 @@
+# Irrationality of the Euler totient series at one half
+
+## Original statement
+
+Is the real number
+
+$$\sum_{n=1}^{\infty}\frac{\varphi(n)}{2^n}$$
+
+irrational?
+
+## Source or original work
+
+Paul Erdős, On arithmetical properties of Lambert series (1948), p. 66, first analogous problem. The base-two question appears in Erdős and Graham (1980), p. 61, and in Erdős (1988), p. 102.
+
+## Definitions and assumptions
+
+For every positive integer $n$, $\varphi(n)$ is Euler’s totient function, the number of integers from $1$ through $n$ that are coprime to $n$. The series converges since $0\le \varphi(n)\le n$ and $\sum_{n=1}^{\infty}n/2^n$ converges.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
