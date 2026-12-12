@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n equal to one, both counting conventions give one. Mathlib gives zero at n equal to zero.",
+      "clause": "totient-coefficients",
+      "conclusion": "The real numerator is exactly the Euler totient of the index.",
+      "definitions": "Nat.totient counts natural numbers below n that are coprime to n. For positive n this counts the same residue classes as the inclusive interval from one to n.",
+      "dependencies": "Mathlib defines Nat.totient using a filtered finite range. Its totient_zero and totient_one lemmas fix the two boundary values.",
+      "hypotheses": "Positive n is the domain of the printed counting rule. Mathlib also defines the value at zero.",
+      "nonvacuity": "The numerator at index one is one and contributes one half to the sum.",
+      "quantifiers": "The summand takes a totient value at each natural index. The manuscript defines the count for each positive index.",
+      "scope_and_credit": "Erdős explicitly identifies the numerator as Euler’s totient on page 66 in 1948 and page 212 in 1957. The frozen English and Chinese definitions give the same coprime count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The term at zero is zero divided by one. The term at one is one divided by two. This preserves both the first positive index and the sum.",
+      "clause": "base-two-series",
+      "conclusion": "The Lean summand has the same coefficient and denominator at every positive index.",
+      "definitions": "Each term divides the real totient by two raised to the same index. The evaluation point is one half.",
+      "dependencies": "The fixed Formal Conjectures statement uses the same natural-number index and the same real base-two powers.",
+      "hypotheses": "The base is fixed at two, so each real denominator is positive.",
+      "nonvacuity": "The index set contains all positive integers. Their terms form a convergent, nonzero series.",
+      "quantifiers": "The source sums over every positive integer. Lean sums over every natural number, including zero.",
+      "scope_and_credit": "Erdős and Graham (1980), page 61, and Erdős (1988), page 102, use two to the power n as the denominator. The broader integer-base question appears in Erdős (1948), page 66. OEIS A256936 records the decimal expansion and equivalent expressions for the same sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The summand and its comparison term both vanish at zero. At index one the summand and its comparison term both equal one half.",
+      "clause": "convergence",
+      "conclusion": "The series is absolutely summable over the reals. The Lean tsum equals its ordinary convergent sum.",
+      "definitions": "Each term is nonnegative and at most n divided by two to the power n. The comparison series has sum two by the differentiated geometric series.",
+      "dependencies": "Mathlib supplies tsum and the totient bound. Real series comparison establishes summability independently of the irrationality question.",
+      "hypotheses": "The bound follows from the finite coprime count and the positive denominator. It imposes no assumption on a proof of the target.",
+      "nonvacuity": "The value lies between one half and two. Summability ensures that tsum takes the convergent value.",
+      "quantifiers": "The comparison bound holds for every natural index.",
+      "scope_and_credit": "The frozen English and Chinese assumptions state the convergence comparison. This step ensures the sum exists as a real number.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A bound on reduced denominators covers only the rationals within that bound. The target ranges over all rational values.",
+      "clause": "irrationality",
+      "conclusion": "The target asks whether the full real sum is irrational. Its negation expresses rationality of that same sum.",
+      "definitions": "Lean’s Irrational predicate expresses that the real sum lies outside the rational image in the reals.",
+      "dependencies": "The target uses Mathlib’s Irrational predicate. The fixed Formal Conjectures declaration states the same proposition with an admitted proof placeholder.",
+      "hypotheses": "The target has no premises. The sum converges by the comparison stated in the manuscript.",
+      "nonvacuity": "The proposition concerns the actual sum of an infinite, absolutely convergent series.",
+      "quantifiers": "There is one closed proposition about a fixed real number. Irrationality excludes equality with every rational number.",
+      "scope_and_credit": "Erdős proved irrationality of the divisor-count coefficient series for integer bases greater than one. His 1957 Theorem 1 on page 213 proves irrationality for reciprocal powers with the totient or sum-of-divisors function in the exponent, for integer bases greater than one. Erdős and Graham list these separately from the totient coefficient series on page 61. Cook’s short manuscript, Theorem 2.1, treats least nonnegative totient residues modulo each fixed integer at least three while retaining base two. Moduli one and two give zero and three quarters. The proof uses bounded coefficients, while the totient is unbounded on primes. For a rational-valued function on residue classes modulo a positive power of two, the classified sum is rational exactly when the function is constant on the even classes. The dyadic rank counts independent subsequences at each finite level. Cook’s longer record, Theorem 5.6, reports reduced denominator exclusion up to about 7.96 times ten to the power thirty-four. Its abstract reports finite certificates through cutoff 82. Section 13 leaves the required cofinal supply open. The saved references support the open-question classification and the dated report.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ac2990db2e8868defafe1b68b782428440bf9e3bf97f6f137fbce7d12ece92f3",
+  "repository": "lean4human/L4H-20261212-201440-F1AA-EulerTotientSeriesAtOneHalfIsIrrational",
+  "reviewer_operation": "site-review-dr9oN8AUQXtLEvMRp1ba7PACm38K2OpsKFJfGQ374rk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős’s 1948 paper, page 66, gives the totient coefficient series from index one as its first analogous problem. His 1957 paper, page 212, repeats it for integer bases greater than one. Erdős and Graham (1980), page 61, and Erdős (1988), page 102, single out the base-two series. Problem 249 asks one yes-or-no question about that sum. Both translations preserve the coefficient, denominator and positive index range. Lean adds the zero term at index zero and asserts irrationality of the same convergent real sum. The 1957 theorem places the totient in the exponent. Cook’s July 2026 manuscripts report results for bounded residues and finite exclusions for the full sum. The longer manuscript’s abstract and Section 13 identify the full question as open, supporting the dated reference to the September 11 posting.",
+  "source_digest": "ad9cb9b10cb16d12cdbd47b66cd4b33ff61c06a794b7acb4cebec4fcc81e9c6e",
+  "target_id": "proposition"
+}
